@@ -1,0 +1,24 @@
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+void var(void){
+	printf("%d",a);
+}
+int main()
+{
+	int a;
+	scanf("%d",&a);
+	var();
+	printf("%d",a);
+    return 0;
+}
+

@@ -1,0 +1,55 @@
+REGISTER
+
+
+senorio1:register variable (stored in CPU register if possible)
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+int main()
+{
+	register int a =10;
+	printf("%d",a);
+    return 0;
+}
+output=
+10
+
+
+senorio2:Trying to get address (❌ not allowed)
+
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+int main()
+{
+	register int a;
+	printf("%p",&a);
+    return 0;
+}
+
+output=
+sc2.c: In function ‘main’:
+sc2.c:17:2: error: address of register variable ‘a’ requested
+  printf("%p",&a);
+  ^~~~~~
+

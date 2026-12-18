@@ -1,0 +1,299 @@
+STATIC
+
+
+Scenario1:static local variable
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+int main()
+{
+	static int a=10;
+	printf("%d\n",a);
+    return 0;
+}
+
+output=
+10
+
+
+
+
+Scenario2:static local variable try to access from another function
+
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+void sta(int a){
+	printf("%d\n",a);
+}
+int main()
+{
+	static int a=10;
+	sta(a);
+	printf("%d",a);
+    return 0;
+}
+
+output =
+10
+10
+
+
+
+
+Scenario3:Static global variable (file scope only)
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static int a =10;
+int main()
+{
+	printf("%d",a);
+    return 0;
+}
+
+output =
+10
+
+
+
+Scenario4:Declare Static global variable try to acces that from another file
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static int a=10;i
+void cull(void);
+int main()
+{
+	printf("%d",a);
+	cull();
+    return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+void cull(void){
+	printf("%d",a);
+}
+output=
+sc4.c:14:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘void’
+ void cull(void);
+ ^~~~
+sc4.c: In function ‘main’:
+sc4.c:18:2: warning: implicit declaration of function ‘cull’ [-Wimplicit-function-declaration]
+  cull();
+  ^~~~
+401.c: In function ‘cull’:
+401.c:15:14: error: ‘a’ undeclared (first use in this function)
+  printf("%d",a);
+              ^
+401.c:15:14: note: each undeclared identifier is reported only once for each function it appears in
+
+Scenario5:static function
+#include <stdio.h>
+static man(int a){
+	printf("%d",a);
+}
+int main()
+{
+	int a=10;
+	man(a);
+    return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static man( int a){
+	nul(a);
+}
+int main()
+{
+	int a=10;
+	man(a);
+    return 0;
+}
+output =
+10
+
+
+
+Scenario6: Static function use in  multiple files
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static man( int a){
+	nul(a);
+}
+int main()
+{
+	int a=10;
+	man(a);
+    return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static skull(int);
+int nul(int a){
+	skull(a);
+}
+static skull(int a){
+	printf("%d",a);
+}
+
+output=
+10
+
+
+
+
+Scenario7:Two static functions with the same name (in different files)
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+static skull( int a){
+     nul(a);
+}
+ int main()
+{
+     int a=10;
+     skull(a);
+     return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+ static skull(int);
+ int nul(int a){
+     skull(a);
+}
+ static skull(int a){
+     printf("%d",a);
+}     
+output =
+10
+
+
+
+
+Scenario8:Static vs Non-static function linkage
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+ static skull( int a){
+       printf("%d",a);
+  }
+   int main()
+ {
+       int a=10;
+       skull(a);
+       return 0;
+ }
+output=
+10

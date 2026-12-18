@@ -1,0 +1,80 @@
+AUTOMATIC
+
+
+Scenario1: declare variable in one function and access in another function
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+void var(void){
+	printf("%d",a);
+}
+int main()
+{
+	int a;
+	scanf("%d",&a);
+	var();
+	printf("%d",a);
+    return 0;
+}
+
+output:
+sc1.c: In function ‘var’:
+sc1.c:14:14: error: ‘a’ undeclared (first use in this function)
+  printf("%d",a);
+              ^
+sc1.c:14:14: note: each undeclared identifier is reported only once for each function it appears in
+
+Scenario2: declare local and global with same variable name
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+auto int a=10;
+int main()
+{
+	 int a =20;
+	 printf("%d\n",a);
+    return 0;
+}
+output=error
+
+
+scenario3:
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+ #include <stdio.h>
+ int a=10;
+ int main()
+ {
+      int a =20;
+      printf("%d\n",a);
+     return 0;
+}
+output=
+20

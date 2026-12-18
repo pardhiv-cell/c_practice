@@ -1,0 +1,25 @@
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 16-08-2026
+ * File_Name :vowel 
+ * Sample_Input :i
+ * Sample_Output :it is a vowel
+ *
+ */
+
+
+#include <stdio.h>
+
+int main()
+{
+	 char a;
+    printf("Enter a charecter:");
+    scanf("%c",&a);
+    int b= (int)a;
+    b==65||b==97||b==101||b==69||b==105||b==73||b==111||b==79||b==117||b==85?printf("Ther char %c is vowel",a):printf("The char %c is not a vowel",a);
+
+
+    return 0;
+}
+

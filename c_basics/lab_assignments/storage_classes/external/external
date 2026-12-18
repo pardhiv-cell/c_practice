@@ -1,0 +1,307 @@
+EXTERNAL	
+Scenario1:declare a variable with intialization
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+ int a=10;
+int main()
+{
+	printf("%d\n",a);
+    return 0;
+}
+output=
+10
+
+
+
+Scenario2:declare a variable with without intializationa 
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+ int a;
+
+int main()
+{
+	printf("%d",a);
+    return 0;
+}
+
+output=
+0
+
+
+
+
+Scenario3:extern variable (declared in another file or scope)
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+int a=10;
+int fun();
+int main()
+{
+fun();
+    return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+extern int a;
+int fun()
+{
+	printf("%d this second file\n",a);
+    return 0;
+}
+
+output=
+10 this second file
+
+
+
+
+Scenario4:Global variable modified inside a function using extern 
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+  int a=10;
+  int fun();
+  int main()
+  {
+	  printf("%d before change\n",a);
+  fun();
+  printf("%d after change",a);
+      return 0;
+ } 
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+ #include <stdio.h>
+ extern int a;
+ int fun()
+ {
+     printf("%d this second file\n",a);
+	 a=50;
+     return 0;
+}
+output=
+10 before change
+10 this second file
+50 after change
+
+
+
+
+senorio5:Multiple files with extern
+/*
+
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+int a=5;
+int tony();
+int stark();
+int main()
+{
+	printf("%d this is main file\n",a);
+	tony();
+	stark();
+    return 0;
+}
+
+/*i
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+extern int a;
+int tony();
+int tony()
+{
+a=a+5;
+printf("this is second file %d\n",a);
+a=a+10;
+    return 0;
+}
+
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+extern int a;
+int stark()
+{
+	printf("this is third file %d\n",a);
+    return 0;
+}
+output =
+5 this is main file
+this is second file 10
+this is third file 20
+
+
+
+Scenario6:Global declared after function (without extern → error)
+/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+void vod(){
+	printf("%d",a);
+}
+int a=10;
+int main()
+{
+	printf("%d",a);
+    return 0;
+}
+output=
+sc6.c: In function ‘vod’:
+sc6.c:15:14: error: ‘a’ undeclared (first use in this function)
+  printf("%d",a);
+              ^
+sc6.c:15:14: note: each undeclared identifier is reported only once for each function it appears in
+
+
+Scenario7:declare global variable after the function and exter that sope to this funtion
+i/*
+ * Name : PARDHIV 
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+
+int main()
+{
+	extern int a;
+	printf("%d",a);
+    return 0;
+}
+int a=10;
+output=error
+
+
+Scenario8:Multiple functions accessing a global defined later
+/*
+ * Name : PARDHIV
+ * KM_ID: KM66BEAI10
+ * Date : 31-08-2026
+ * File_Name : 
+ * Sample_Input :
+ * Sample_Output :
+ *
+ */
+
+
+#include <stdio.h>
+int gang(){
+	extern int a;
+}
+int leader(){
+	extern int a;
+}
+int nani(){
+	extern int a;
+}
+int a=10;
+int main()
+{
+	printf("%d",a);
+	gang();
+	leader();
+	nani();
+    return 0;
+}
+output =10

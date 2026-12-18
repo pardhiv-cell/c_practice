@@ -1,0 +1,12 @@
+all data types and its format specifiers
+char-%c
+unsigned-%c
+int- %d
+unsigned int-%u
+short int-%hd
+unsigned short int-%hu
+long int-%ld
+unsigned long int -%lu
+float -%f
+double -%lf
+long double -%Ld

@@ -39,12 +39,12 @@ int my_str(char *p,char *q){
 void my_replace(char *p,char *q,char *w){
 int a;	
 l1: a=my_str(p,q);
-if(a==0){
-//printf("Not found\n");
+if(count==0){
+printf("Not found\n");
 return;
 }
-for(int k=0;k<strlen(w)-1;k++){
-for(int j=strlen(p);j>=a+(strlen(q)-1);j--){
+for(int k=0;k<strlen(w)-strlen(q);k++){
+for(int j=strlen(p);j>=a+(strlen(q));j--){
 *(p+j+1)=*(p+j);
 }
 }
